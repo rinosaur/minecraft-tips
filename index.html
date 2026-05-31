@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Get Better at Minecraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grass-top:#7bbf4a;
+    --grass-side:#5d9c36;
+    --dirt:#7a5a3a;
+    --dirt-dark:#5f4429;
+    --stone:#7d7d7d;
+    --stone-light:#9a9a9a;
+    --stone-dark:#5a5a5a;
+    --btn:#8a8a8a;
+    --btn-light:#c6c6c6;
+    --btn-dark:#373737;
+    --slot:#8b8b8b;
+    --slot-dark:#373737;
+    --slot-inset:#5c5c5c;
+    --ink:#f4f4f4;
+    --shadow:#0d0d0d;
+    --diamond:#5edcd4;
+    --redstone:#d12f2f;
+    --gold:#f9c526;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{image-rendering:pixelated;}
+
+  body{
+    font-family:'VT323',monospace;
+    font-size:22px;
+    color:var(--ink);
+    min-height:100vh;
+    background-color:#3a3a3a;
+    /* layered "stone cave" background */
+    background-image:
+      linear-gradient(rgba(20,20,20,.55),rgba(20,20,20,.7)),
+      repeating-linear-gradient(0deg,#4a4a4a 0,#4a4a4a 32px,#454545 32px,#454545 64px),
+      repeating-linear-gradient(90deg,#484848 0,#484848 32px,#434343 32px,#434343 64px);
+    background-blend-mode:normal,multiply,multiply;
+    line-height:1.35;
+  }
+
+  /* ----------- HEADER: grass block band ----------- */
+  header{
+    position:relative;
+    padding:46px 20px 38px;
+    text-align:center;
+    background:
+      linear-gradient(var(--dirt),var(--dirt-dark));
+    border-bottom:6px solid var(--dirt-dark);
+    box-shadow:inset 0 12px 0 var(--grass-side), inset 0 18px 0 var(--grass-top);
+  }
+  header::before{
+    /* pixel grass blades dripping down */
+    content:"";
+    position:absolute;left:0;right:0;top:18px;height:14px;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--grass-top) 0, var(--grass-top) 16px,
+        transparent 16px, transparent 24px,
+        var(--grass-top) 24px, var(--grass-top) 40px,
+        transparent 40px, transparent 48px);
+  }
+
+  h1{
+    font-family:'Press Start 2P',monospace;
+    font-size:clamp(20px,4.2vw,40px);
+    color:var(--gold);
+    text-shadow:4px 4px 0 var(--shadow);
+    letter-spacing:1px;
+    margin-bottom:18px;
+    line-height:1.5;
+  }
+  .subtitle{
+    font-size:26px;
+    color:#ffe8a3;
+    text-shadow:2px 2px 0 var(--shadow);
+  }
+
+  main{max-width:980px;margin:0 auto;padding:34px 18px 70px;}
+
+  /* ----------- TABS: minecraft buttons ----------- */
+  .tabs{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:34px;
+  }
+  .tab{
+    font-family:'Press Start 2P',monospace;
+    font-size:13px;
+    color:var(--ink);
+    text-shadow:2px 2px 0 var(--shadow);
+    padding:18px 22px;
+    cursor:pointer;
+    background:var(--btn);
+    border:none;
+    /* beveled minecraft button */
+    box-shadow:
+      inset 3px 3px 0 0 var(--btn-light),
+      inset -3px -3px 0 0 var(--btn-dark),
+      0 0 0 3px #000;
+    image-rendering:pixelated;
+    transition:transform .05s,background .1s;
+    flex:1 1 auto;
+    min-width:150px;
+  }
+  .tab:hover{ background:#9aa57f; }
+  .tab.active{
+    background:#6f8f4f;
+    box-shadow:
+      inset 3px 3px 0 0 #b8d68f,
+      inset -3px -3px 0 0 #3c5226,
+      0 0 0 3px #000;
+  }
+  .tab:active{ transform:translateY(2px); }
+
+  /* ----------- PANEL ----------- */
+  .panel{ display:none; animation:fade .18s ease; }
+  .panel.active{ display:block; }
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .panel-head{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;
+    padding:16px 18px;
+    background:rgba(0,0,0,.4);
+    box-shadow:0 0 0 3px #000, inset 0 0 0 3px var(--stone-dark);
+  }
+  .panel-head h2{
+    font-family:'Press Start 2P',monospace;
+    font-size:16px;
+    color:#fff;
+    text-shadow:3px 3px 0 var(--shadow);
+  }
+  .panel-icon{font-size:34px;line-height:1;filter:drop-shadow(2px 2px 0 #000);}
+
+  /* ----------- TIP CARDS: inventory slots ----------- */
+  .tips{display:grid;grid-template-columns:1fr;gap:16px;}
+
+  .tip{
+    background:var(--slot);
+    padding:18px 20px;
+    box-shadow:
+      inset 3px 3px 0 0 #c6c6c6,
+      inset -3px -3px 0 0 var(--slot-dark),
+      0 0 0 3px #000;
+    position:relative;
+  }
+  .tip h3{
+    font-family:'Press Start 2P',monospace;
+    font-size:12px;
+    color:#2b2b2b;
+    margin-bottom:10px;
+    line-height:1.6;
+  }
+  .tip p{
+    color:#1c1c1c;
+    font-size:23px;
+    line-height:1.3;
+  }
+  .tip a{
+    color:#0a3a7a;
+    word-break:break-all;
+    text-decoration:underline;
+  }
+  .tip a:hover{color:#06294f;}
+  .tip ul{list-style:none;margin-top:8px;}
+  .tip ul li{margin:6px 0;}
+  .tip ul li::before{content:"➤ ";color:#1c1c1c;}
+  .tip .badge{
+    position:absolute;top:-12px;right:14px;
+    font-family:'Press Start 2P',monospace;
+    font-size:9px;
+    padding:6px 8px;
+    background:var(--diamond);
+    color:#06343a;
+    box-shadow:0 0 0 3px #000, inset 2px 2px 0 #b6f6f1;
+  }
+  .badge.pvp{background:var(--redstone);color:#fff;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #ff8585;}
+  .badge.surv{background:var(--grass-top);color:#143a06;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #bdf08e;}
+  .badge.other{background:var(--gold);color:#4a3500;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #ffe9a3;}
+  .badge.speed{background:#ff9d3d;color:#4a2400;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #ffcb8f;}
+  .badge.hard{background:#a01414;color:#fff;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #e85f5f;}
+  .badge.res{background:#2ec27a;color:#053d22;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #8ef0bf;}
+  .badge.park{background:#4aa3ff;color:#042a52;box-shadow:0 0 0 3px #000, inset 2px 2px 0 #a8d3ff;}
+
+  .placeholder{
+    text-align:center;
+    padding:40px 20px;
+    color:#dcdcdc;
+    font-size:24px;
+    background:rgba(0,0,0,.35);
+    box-shadow:inset 0 0 0 3px var(--stone-dark),0 0 0 3px #000;
+    margin-top:8px;
+  }
+  .placeholder span{color:var(--gold);}
+
+  footer{
+    text-align:center;
+    padding:26px 16px;
+    font-size:20px;
+    color:#bdbdbd;
+    background:linear-gradient(var(--dirt),var(--dirt-dark));
+    border-top:6px solid var(--grass-top);
+    text-shadow:2px 2px 0 var(--shadow);
+  }
+  footer a{color:var(--diamond);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media(min-width:640px){
+    .tips{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⛏ How to Get Better at Minecraft ⛏</h1>
+  <p class="subtitle">Tips &amp; Tricks</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="pvp">⚔ PvP</button>
+    <button class="tab" data-tab="survival">❤ Survival</button>
+    <button class="tab" data-tab="other">✦ Other Modes</button>
+    <button class="tab" data-tab="speedrunning">⏱ Speedrunning</button>
+    <button class="tab" data-tab="hardcore">☠ Hardcore</button>
+    <button class="tab" data-tab="parkour">🏃 Parkour</button>
+    <button class="tab" data-tab="resources">📚 Resources</button>
+  </div>
+
+  <!-- ============ PvP ============ -->
+  <section class="panel active" id="pvp">
+    <div class="panel-head">
+      <span class="panel-icon">⚔</span>
+      <h2>PvP Tips</h2>
+    </div>
+    <div class="tips">
+      <article class="tip">
+        <span class="badge pvp">tip</span>
+        <h3>Spear Cooldown Swapping</h3>
+        <p>Hold a wind charge, left-click, then switch to a lunge spear in quick succession to swap past the cooldown.</p>
+        <p style="margin-top:10px;color:#5a2a00;"><strong>Extra:</strong> If you're high in the air while doing this, you can mace them right afterward — this is called spear-macing.</p>
+      </article>
+      <article class="tip">
+        <span class="badge pvp">tip</span>
+        <h3>Breach Swapping</h3>
+        <p>While critical-hitting with a sword, swap to a Breach mace mid-jump — it partially ignores armor, dealing more damage.</p>
+      </article>
+      <article class="tip">
+        <span class="badge pvp">tip</span>
+        <h3>Stun Slamming</h3>
+        <p>When you go to mace someone and they're holding their shield, click once with the axe to disable the shield, then hit them with the mace before you land to slam through.</p>
+      </article>
+      <article class="tip">
+        <span class="badge pvp">tip</span>
+        <h3>Density Swapping</h3>
+        <p>To do more damage while macing, start with the sword click and at the same time swap to the mace — this transfers the sword damage and adds it to the mace.</p>
+      </article>
+      <article class="tip">
+        <span class="badge pvp">soon</span>
+        <h3>More tips coming soon</h3>
+        <p>Stay tuned — more PvP tips on the way.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Survival ============ -->
+  <section class="panel" id="survival">
+    <div class="panel-head">
+      <span class="panel-icon">❤</span>
+      <h2>Survival Tips</h2>
+    </div>
+    <div class="placeholder">⏳ Coming soon <span>❤</span></div>
+  </section>
+
+  <!-- ============ Other Modes ============ -->
+  <section class="panel" id="other">
+    <div class="panel-head">
+      <span class="panel-icon">✦</span>
+      <h2>Other Modes</h2>
+    </div>
+    <div class="placeholder">⏳ Coming soon <span>✦</span></div>
+  </section>
+
+  <!-- ============ Speedrunning ============ -->
+  <section class="panel" id="speedrunning">
+    <div class="panel-head">
+      <span class="panel-icon">⏱</span>
+      <h2>Speedrunning</h2>
+    </div>
+    <div class="placeholder">⏳ Coming soon <span>⏱</span></div>
+  </section>
+
+  <!-- ============ Hardcore ============ -->
+  <section class="panel" id="hardcore">
+    <div class="panel-head">
+      <span class="panel-icon">☠</span>
+      <h2>Hardcore</h2>
+    </div>
+    <div class="placeholder">⏳ Coming soon <span>☠</span></div>
+  </section>
+
+  <!-- ============ Parkour ============ -->
+  <section class="panel" id="parkour">
+    <div class="panel-head">
+      <span class="panel-icon">🏃</span>
+      <h2>Parkour</h2>
+    </div>
+    <div class="placeholder">⏳ Coming soon <span>🏃</span></div>
+  </section>
+
+  <!-- ============ Resources ============ -->
+  <section class="panel" id="resources">
+    <div class="panel-head">
+      <span class="panel-icon">📚</span>
+      <h2>Resources</h2>
+    </div>
+    <div class="tips">
+      <article class="tip">
+        <span class="badge res">link</span>
+        <h3>Mace/Spear PvP</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=fDkXO6GdsX8" target="_blank" rel="noopener">youtube.com/watch?v=fDkXO6GdsX8</a></li>
+          <li><a href="https://www.youtube.com/watch?v=9IOAgkivoP4" target="_blank" rel="noopener">youtube.com/watch?v=9IOAgkivoP4</a></li>
+          <li><a href="https://www.youtube.com/watch?v=WC8e5p09xLU" target="_blank" rel="noopener">youtube.com/watch?v=WC8e5p09xLU</a></li>
+        </ul>
+      </article>
+      <article class="tip">
+        <span class="badge res">soon</span>
+        <h3>More coming soon</h3>
+        <p>Stay tuned — more resources on the way.</p>
+      </article>
+    </div>
+    <div class="placeholder">Send me your Resources content. <span>📚</span></div>
+  </section>
+</main>
+
+<footer>
+  Built block by block &nbsp;•&nbsp; <a href="https://github.com/rinosaur" target="_blank" rel="noopener">github.com/rinosaur</a>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
